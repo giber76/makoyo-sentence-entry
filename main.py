@@ -17,4 +17,11 @@ SENTENCE = (
 
 OUT_DIR = Path(os.environ.get("OUTPUT_DIR", "/output"))
 OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+# Verify before declaring done — the entry's own rule, applied to itself:
+# the output must be exactly one sentence inside the competition's 1-200
+# character gate. Fail loudly instead of writing a drifted line.
+assert SENTENCE.count(".") == 1, "entry must be exactly one sentence"
+assert 1 <= len(SENTENCE) <= 200, f"entry is {len(SENTENCE)} chars, outside 1-200"
 (OUT_DIR / "entry.txt").write_text(SENTENCE, encoding="utf-8")
+print(f"{SENTENCE} ({len(SENTENCE)} chars)")
